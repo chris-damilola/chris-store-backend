@@ -1,5 +1,4 @@
 import express from "express";
-import "dotenv/config";
 import cors from "cors";
 import productRoutes from "./routes/productRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
@@ -12,11 +11,7 @@ const app = express();
 // middleware
 
 // allows react frontend to communicate with our backend
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
-  }),
-);
+app.use(cors());
 
 // allows express to understand JSON data sent through API request
 app.use(express.json());
